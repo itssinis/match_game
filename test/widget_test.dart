@@ -1,30 +1,61 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Pruebas básicas de widgets para Memory Match Game
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:match_game/main.dart';
+import 'package:match_game/models/card_model.dart';
+import 'package:match_game/views/widgets/card_widget.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Widget Tests', () {
+    testWidgets('CardWidget debe mostrar carta volteada', (WidgetTester tester) async {
+      final card = CardModel(
+        id: '1',
+        value: '🎮',
+        index: 0,
+        isFlipped: true,
+      );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CardWidget(
+              card: card,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      // Verificar que la carta se renderiza
+      expect(find.byType(CardWidget), findsOneWidget);
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    testWidgets('CardWidget debe responder a tap cuando no está emparejada', (WidgetTester tester) async {
+      final card = CardModel(
+        id: '1',
+        value: '🎮',
+        index: 0,
+      );
+
+      bool tapped = false;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CardWidget(
+              card: card,
+              onTap: () {
+                tapped = true;
+              },
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.byType(CardWidget));
+      await tester.pump();
+
+      expect(tapped, true);
+    });
   });
 }

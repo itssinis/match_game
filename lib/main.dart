@@ -42,7 +42,7 @@ class MyApp extends StatelessWidget {
 
 /// Widget que decide si mostrar login o el juego según autenticación
 class AuthWrapper extends StatelessWidget {
-  const AuthWrapper({Key? key}) : super(key: key);
+  const AuthWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {

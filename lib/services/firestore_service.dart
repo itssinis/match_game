@@ -192,7 +192,7 @@ class FirestoreService {
 
       final totalGames = scores.length;
       final uniquePlayers = scores.map((s) => s.userId).toSet().length;
-      final averageScore = scores.fold<int>(0, (sum, s) => sum + s.score) ~/ totalGames;
+      final averageScore = scores.fold<int>(0, (total, s) => total + s.score) ~/ totalGames;
 
       return {
         'totalGames': totalGames,

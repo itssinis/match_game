@@ -4,7 +4,7 @@ import '../services/game_service.dart';
 
 /// Widget que muestra las estadísticas guardadas en Local Storage
 class StatsDialog extends StatelessWidget {
-  const StatsDialog({Key? key}) : super(key: key);
+  const StatsDialog({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -143,28 +143,6 @@ class StatsDialog extends StatelessWidget {
                   ),
                   
                   const SizedBox(height: 12),
-                  
-                  // Nota sobre storage
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.blue.shade200),
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(Icons.info_outline, color: Colors.blue, size: 20),
-                        SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'Estas estadísticas se guardan en Local Storage y persisten entre sesiones.',
-                            style: TextStyle(fontSize: 12, color: Colors.blue),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             );
@@ -194,9 +172,9 @@ class StatsDialog extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -270,9 +248,12 @@ class StatsDialog extends StatelessWidget {
             onPressed: () async {
               final storage = await StorageService.getInstance();
               await storage.clearAllStats();
+              if (!dialogContext.mounted) return;
               Navigator.of(dialogContext).pop();
+              if (!context.mounted) return;
               Navigator.of(context).pop();
               
+              if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('✅ Estadísticas eliminadas correctamente'),

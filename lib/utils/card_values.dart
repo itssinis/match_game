@@ -1,4 +1,4 @@
-/// Valores de emojis para las cartas del juego
+// Valores de emojis para las cartas del juego
 
 /// Valores para nivel fácil (4x4 - 8 pares)
 const List<String> easyCardValues = [

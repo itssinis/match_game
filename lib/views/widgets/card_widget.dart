@@ -8,11 +8,11 @@ class CardWidget extends StatefulWidget {
   final double size;
 
   const CardWidget({
-    Key? key,
+    super.key,
     required this.card,
     required this.onTap,
     this.size = 80,
-  }) : super(key: key);
+  });
 
   @override
   State<CardWidget> createState() => _CardWidgetState();
@@ -103,7 +103,7 @@ class _CardWidgetState extends State<CardWidget>
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -112,7 +112,7 @@ class _CardWidgetState extends State<CardWidget>
       child: Center(
         child: Icon(
           Icons.question_mark,
-          color: Colors.white.withOpacity(0.3),
+          color: Colors.white.withValues(alpha: 0.3),
           size: widget.size * 0.5,
         ),
       ),
@@ -139,7 +139,7 @@ class _CardWidgetState extends State<CardWidget>
           boxShadow: [
             BoxShadow(
               color: (isMatched ? Colors.green : Colors.deepPurple)
-                  .withOpacity(0.3),
+                  .withValues(alpha: 0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),

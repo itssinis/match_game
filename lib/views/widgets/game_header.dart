@@ -10,13 +10,13 @@ class GameHeader extends StatelessWidget {
   final VoidCallback onRestart;
 
   const GameHeader({
-    Key? key,
+    super.key,
     required this.moves,
     required this.pairsFound,
     required this.totalPairs,
     required this.timeElapsed,
     required this.onRestart,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class GameHeader extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -48,6 +48,8 @@ class GameHeader extends StatelessWidget {
                   color: Colors.blue,
                 ),
                 
+                const SizedBox(width: 8),
+                
                 // Movimientos
                 _buildStatCard(
                   icon: Icons.touch_app,
@@ -55,6 +57,8 @@ class GameHeader extends StatelessWidget {
                   value: moves.toString(),
                   color: Colors.orange,
                 ),
+                
+                const SizedBox(width: 8),
                 
                 // Pares encontrados
                 _buildStatCard(
@@ -112,9 +116,9 @@ class GameHeader extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withOpacity(0.3)),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
         child: Column(
           children: [

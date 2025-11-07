@@ -77,8 +77,16 @@ class GameService {
   }) {
     final basePoints = difficulty.basePoints;
     
-    // Bonus por tiempo (máximo 5 minutos = 300 segundos)
-    final timeBonus = (300 - timeElapsed).clamp(0, 300);
+    // Bonus por tiempo escalonado
+    int timeBonus = 0;
+    if (timeElapsed <= 30) {
+      // 30 segundos o menos: 100 puntos
+      timeBonus = 100;
+    } else if (timeElapsed <= 60) {
+      // Entre 31 y 60 segundos: 50 puntos
+      timeBonus = 50;
+    }
+    // Más de 60 segundos: 0 puntos
     
     // Penalización por movimientos (10 puntos por movimiento)
     final movePenalty = moves * 10;

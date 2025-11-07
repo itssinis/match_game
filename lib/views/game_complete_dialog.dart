@@ -12,14 +12,14 @@ class GameCompleteDialog extends StatelessWidget {
   final VoidCallback onChangeDifficulty;
 
   const GameCompleteDialog({
-    Key? key,
+    super.key,
     required this.totalMoves,
     required this.totalTime,
     required this.score,
     required this.difficulty,
     required this.onPlayAgain,
     required this.onChangeDifficulty,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,7 @@ class GameCompleteDialog extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 10,
                     offset: const Offset(0, 5),
                   ),
@@ -95,7 +95,7 @@ class GameCompleteDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -151,7 +151,7 @@ class GameCompleteDialog extends StatelessWidget {
                     icon: const Icon(Icons.tune),
                     label: const Text('Cambiar\nDificultad'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white.withOpacity(0.2),
+                      backgroundColor: Colors.white.withValues(alpha: 0.2),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(

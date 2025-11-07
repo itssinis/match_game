@@ -10,11 +10,11 @@ class GameGrid extends StatelessWidget {
   final Function(int) onCardTap;
 
   const GameGrid({
-    Key? key,
+    super.key,
     required this.cards,
     required this.difficulty,
     required this.onCardTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

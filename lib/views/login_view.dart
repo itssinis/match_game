@@ -4,7 +4,7 @@ import 'game_view.dart';
 
 /// Pantalla de login sencilla
 class LoginView extends StatefulWidget {
-  const LoginView({Key? key}) : super(key: key);
+  const LoginView({super.key});
 
   @override
   State<LoginView> createState() => _LoginViewState();
@@ -123,13 +123,6 @@ class _LoginViewState extends State<LoginView> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Logo/Icono
-                      const Text(
-                        '🎮',
-                        style: TextStyle(fontSize: 64),
-                      ),
-                      const SizedBox(height: 16),
-                      
                       // Título
                       Text(
                         'Memory Match',

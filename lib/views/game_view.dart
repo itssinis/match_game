@@ -14,7 +14,7 @@ import 'stats_dialog.dart';
 
 /// Vista principal del juego de memoria
 class GameView extends StatefulWidget {
-  const GameView({Key? key}) : super(key: key);
+  const GameView({super.key});
 
   @override
   State<GameView> createState() => _GameViewState();
@@ -56,7 +56,7 @@ class _GameViewState extends State<GameView> {
 }
 
 class _GameViewContent extends StatelessWidget {
-  const _GameViewContent({Key? key}) : super(key: key);
+  const _GameViewContent();
 
   @override
   Widget build(BuildContext context) {
@@ -64,13 +64,13 @@ class _GameViewContent extends StatelessWidget {
       backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
         title: const Text(
-          '🎮 Memory Match',
+          'Memory Match',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 24,
           ),
         ),
-        centerTitle: true,
+        centerTitle: false,
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
         elevation: 0,
@@ -195,6 +195,7 @@ class _GameViewContent extends StatelessWidget {
           // Mostrar diálogo cuando se complete el juego
           if (state is GameCompletedState) {
             Future.delayed(const Duration(milliseconds: 500), () {
+              if (!context.mounted) return;
               showDialog(
                 context: context,
                 barrierDismissible: false,
@@ -237,12 +238,9 @@ class _GameViewContent extends StatelessWidget {
   Widget _buildInitialView(BuildContext context) {
     return Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '🎮',
-            style: TextStyle(fontSize: 100),
-          ),
           const SizedBox(height: 24),
           const Text(
             'Memory Match',
@@ -441,7 +439,7 @@ class _GameViewContent extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: color),
         ),

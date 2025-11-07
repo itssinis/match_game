@@ -187,6 +187,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
             );
           } catch (e) {
             // Si falla Firebase, continuamos (ya está guardado localmente)
+            // ignore: avoid_print
             print('Error al sincronizar con Firebase: $e');
           }
         }

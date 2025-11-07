@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "522711874971",
+    "project_id": "match-game-58442",
+    "storage_bucket": "match-game-58442.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:522711874971:android:46583d03f827910007f53e",
+        "android_client_info": {
+          "package_name": "com.example.match_game"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwYAs76-abfo_JOYv4eQEeUo8PX8EJw1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

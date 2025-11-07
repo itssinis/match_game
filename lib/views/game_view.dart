@@ -11,6 +11,7 @@ import 'widgets/game_header.dart';
 import 'widgets/game_grid.dart';
 import 'game_complete_dialog.dart';
 import 'stats_dialog.dart';
+import 'login_view.dart';
 
 /// Vista principal del juego de memoria
 class GameView extends StatefulWidget {
@@ -81,6 +82,10 @@ class _GameViewContent extends StatelessWidget {
             tooltip: 'Perfil',
             itemBuilder: (context) {
               final user = FirebaseAuth.instance.currentUser;
+              final displayName = (user != null && user.isAnonymous)
+                  ? (user.displayName ?? 'Jugador Anónimo')
+                  : (user?.displayName ?? 'Jugador');
+
               return <PopupMenuEntry<String>>[
                 PopupMenuItem<String>(
                   enabled: false,
@@ -88,7 +93,7 @@ class _GameViewContent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        user?.displayName ?? 'Jugador',
+                        displayName,
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       if (user != null && !user.isAnonymous)
@@ -142,7 +147,25 @@ class _GameViewContent extends StatelessWidget {
                 );
 
                 if (shouldLogout == true && context.mounted) {
-                  await FirebaseAuthService().signOut();
+                  try {
+                    await FirebaseAuthService().signOut();
+                  } catch (e) {
+                    // Mostrar error si falla el signOut
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Error al cerrar sesión: $e')),
+                      );
+                    }
+                    return;
+                  }
+
+                  // Asegurar navegación al login (limpiando la pila)
+                  if (context.mounted) {
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => const LoginView()),
+                      (route) => false,
+                    );
+                  }
                 }
               }
             },
